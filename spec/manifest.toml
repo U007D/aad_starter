@@ -1,0 +1,65 @@
+# manifest.toml — the contract's routing index (START HERE)
+#
+# This is the single "start here" for the contract. It lists every requirement
+# set, foundation document, and unit, plus each unit's dependencies and the
+# requirements it satisfies. Agents read this first, then read only what a unit
+# declares — not the whole tree.
+#
+# This is a TEMPLATE. Replace the example entries with your project's real ones.
+# Keep the section structure; it is what the contract-validate Gate checks.
+
+[meta]
+project        = "REPLACE-ME"
+version        = "0.1"
+# Counts are a cheap consistency check for the validate Gate.
+total_units    = 0
+total_requirements = 0
+
+# ──────────────────────────────────────────────
+# Requirements (Step 1.1) — observable, id'd statements the contract satisfies.
+# Each requirement set is a file under requirements/. See requirements/README.md
+# for the id scheme.
+# ──────────────────────────────────────────────
+
+[requirements]
+# example:
+# functional      = "requirements/functional.md"
+# accessibility   = "requirements/accessibility.md"
+# performance     = "requirements/performance.md"
+# security        = "requirements/security.md"
+
+# ──────────────────────────────────────────────
+# Foundation — cross-cutting contract shared by many units.
+# ──────────────────────────────────────────────
+
+[foundation]
+# example:
+# architecture      = "foundation/architecture.md"
+# testing-strategy  = "foundation/testing-strategy.md"
+# shared-types      = "foundation/shared-types.md"
+
+# Verified reference material for external dependencies (see spec/README.md).
+[foundation.references]
+# example:
+# some-library = "foundation/references/some-library.md"
+
+# ──────────────────────────────────────────────
+# Units — one entry per component/module/service. Each maps to a file under
+# units/ authored from units/_TEMPLATE.md.
+#
+# For each unit declare:
+#   path             — the unit's contract file
+#   foundation_deps  — foundation docs this unit depends on (load only these)
+#   unit_deps        — other units this unit depends on
+#   satisfies        — the requirement ids this unit delivers (traceability)
+#   complexity_tier  — stateless | stateful | complex (drives required sections)
+# ──────────────────────────────────────────────
+
+[units]
+# example:
+# [units.example-unit]
+# path            = "units/example-unit.md"
+# foundation_deps = ["architecture"]
+# unit_deps       = []
+# satisfies       = ["FR-001", "FR-002"]
+# complexity_tier = "stateful"

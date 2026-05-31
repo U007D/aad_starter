@@ -1,0 +1,32 @@
+# cargo-deny policy — enforces the dependency-vetting rules from the engineering
+# standards (advisories/CVEs, licenses, source provenance).
+#   cargo install cargo-deny
+#   cargo deny check
+
+[advisories]
+# Fail on known security advisories (CVEs). If a fixed version exists, require at
+# least it in Cargo.toml; if none exists, do not adopt the dependency.
+yanked = "deny"
+version = 2
+
+[licenses]
+version = 2
+# List the licenses your project accepts. Adjust to your policy.
+allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-3-Clause"]
+confidence-threshold = 0.9
+
+[bans]
+# Surface duplicate/old dependency versions; multiple-versions is a maintenance
+# and supply-chain smell worth reviewing.
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+# Only allow crates from vetted sources.
+unknown-registry = "deny"
+unknown-git = "deny"
+
+# Complementary tools the standards call for (run in the scheduled stage or
+# pre-adoption, not on every commit):
+#   cargo geiger   — audit unsafe usage in dependencies
+#   cargo audit    — cross-check the RustSec advisory DB

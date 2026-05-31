@@ -1,0 +1,5 @@
+# Pin the toolchain so every developer machine and CI agree. Formatting uses
+# nightly (for import grouping); everything else uses stable.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy", "llvm-tools-preview"]

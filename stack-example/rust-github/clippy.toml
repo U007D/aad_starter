@@ -1,0 +1,2 @@
+# Clippy thresholds. Keep functions small and cohesive (Single Responsibility).
+too-many-lines-threshold = 150

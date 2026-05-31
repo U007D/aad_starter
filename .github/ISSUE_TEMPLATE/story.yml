@@ -1,0 +1,108 @@
+name: Story
+description: An agent-ready unit of deliverable work under a Feature.
+title: "story: "
+labels:
+  - story
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: The single coherent objective for this Story.
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What this Story must not change. Anything discovered out of scope becomes a new tracked item, never silent scope creep.
+    validations:
+      required: true
+  - type: textarea
+    id: contract_refs
+    attributes:
+      label: Contract refs
+      description: Cite exact contract sections (e.g. spec/units/foo.md §1.2) and the requirement ids this Story delivers.
+    validations:
+      required: true
+  - type: textarea
+    id: depends_on
+    attributes:
+      label: Depends on
+      description: Prerequisite Stories, or "none". The dependency graph is the source of truth for blocker order; this field mirrors it for readability.
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Layer
+      description: Which layer of the architecture this work sits in.
+      options:
+        - Requirements
+        - Contract
+        - Foundation
+        - Unit
+        - Adapter
+        - Tooling
+    validations:
+      required: true
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Complexity (Fibonacci)
+      description: A blend of size, difficulty, familiarity, and risk. Prefer 5 or less. 8 requires a written rationale. 13+ must be split before pickup.
+      options:
+        - "1"
+        - "2"
+        - "3"
+        - "5"
+        - "8"
+        - "13+"
+    validations:
+      required: true
+  - type: textarea
+    id: tests_first
+    attributes:
+      label: Tests to add first (TDD)
+      description: Name the exact tests/suites this Story adds or extends BEFORE implementation. They must not overlap a sibling Story's test surface (no duplicative coverage). Include integration/system tests for each requirement id delivered, and any property/mutation/fuzz/chaos/performance tests the work warrants.
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks (Subtasks)
+      description: The concrete steps. Every Task carries an acceptance criterion, so completing all Tasks satisfies all of the Story's acceptance criteria.
+      placeholder: |
+        - [ ] Task — AC: <observable outcome>
+        - [ ] Task — AC: <observable outcome>
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable outcomes. Each must be covered by the Tasks above.
+    validations:
+      required: true
+  - type: textarea
+    id: contract_impact
+    attributes:
+      label: Contract impact
+      description: Either "no change required" or the exact contract files/sections that must be updated in the same commit (Step 3.2 drift). State if shared behavior must be promoted to foundation.
+    validations:
+      required: true
+  - type: textarea
+    id: blocked_rule
+    attributes:
+      label: If blocked
+      description: How to record a blocker. If work stops on a blocker, move the Story back to the ready pool and name the dependency or ambiguity.
+      placeholder: If blocked, return to Todo and name the dependency or contract ambiguity.
+    validations:
+      required: false
+  - type: textarea
+    id: eight_point_rationale
+    attributes:
+      label: 8-point rationale
+      description: Required only if complexity is 8 — explain why further decomposition would create harmful coupling.
+    validations:
+      required: false

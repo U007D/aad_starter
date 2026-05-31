@@ -1,0 +1,79 @@
+# Example CI workflow — the SHAPE of the pipeline, not a ready-to-run file.
+#
+# This realizes the Continuous Delivery discipline (docs/continuous-delivery.md):
+# ONE pipeline, whose fast "commit stage" a developer runs locally before
+# pushing, and which CI then runs authoritatively. Slow verification is
+# time-budgeted into a scheduled non-functional stage.
+#
+# Replace the `run:` placeholders with your stack's real commands — see
+# stack-example/rust-github/ for a concrete instantiation. Rename to ci.yml when
+# wired up.
+
+name: ci.example
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Non-functional stage runs on a cadence, NOT per-commit, so the fast loop
+    # stays fast. Adjust the cadence to your needs.
+    - cron: "0 3 * * *" # nightly
+
+jobs:
+  # ── Commit stage ────────────────────────────────────────────────────────────
+  # Fast. The same checks a developer runs locally before pushing. Must be quick
+  # enough to run on every change without friction.
+  commit-stage:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Set up your toolchain here (see the stack profile).
+      - name: Format check
+        run: "{{format-check}}" # e.g. `cargo fmt --all --check`
+      - name: Lint (zero warnings)
+        run: "{{lint}}" # e.g. `cargo clippy --workspace --all-targets -- -D warnings`
+      - name: Build
+        run: "{{build}}" # e.g. `cargo build --workspace`
+      - name: Unit + fast integration tests
+        run: "{{test}}" # e.g. `cargo test --workspace`
+      - name: Coverage threshold
+        run: "{{coverage-check}}" # e.g. `cargo llvm-cov ... && cargo <coverage-gate>`
+      - name: Commit-message lint (Conventional Commits)
+        run: "{{commit-lint}}" # e.g. a commitlint/cog check over the PR commits
+
+  # ── Acceptance stage ──────────────────────────────────────────────────────────
+  # Runs after the commit stage passes. Slower integration/system/end-to-end
+  # tests that prove the change satisfies the requirements, plus accessibility/
+  # i18n checks where applicable.
+  acceptance-stage:
+    if: github.event_name != 'schedule'
+    needs: commit-stage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: System / end-to-end tests
+        run: "{{system-tests}}"
+      - name: Accessibility / i18n checks (if applicable)
+        run: "{{a11y-i18n-checks}}"
+
+  # ── Non-functional stage (scheduled, time-budgeted) ──────────────────────────
+  # The expensive verification: performance regression, mutation, fuzz, chaos,
+  # deep property runs. Sharded/parallelized to stay within a time budget, and
+  # scheduled so it never slows the per-commit loop. Findings are triaged as
+  # their own tracked work; they do not block the fast loop.
+  non-functional-stage:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Shard expensive suites so the slowest shard stays within budget.
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Performance regression (per threshold tier)
+        run: "{{perf-tests}} --shard ${{ matrix.shard }}/4"
+      - name: Mutation / fuzz / chaos / deep property
+        run: "{{slow-verification}} --shard ${{ matrix.shard }}/4"

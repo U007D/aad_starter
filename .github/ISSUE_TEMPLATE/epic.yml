@@ -1,0 +1,48 @@
+name: Feature (Epic)
+description: A coherent slice of the requirements delivering user-visible value.
+title: "feature: "
+labels:
+  - feature
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: The user-visible outcome this Feature delivers, and the requirements it advances.
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What this Feature is not responsible for.
+    validations:
+      required: true
+  - type: textarea
+    id: contract_refs
+    attributes:
+      label: Contract refs
+      description: Cite the contract sections and requirement ids this Feature covers.
+    validations:
+      required: true
+  - type: textarea
+    id: decomposition
+    attributes:
+      label: Decomposition plan
+      description: The child Stories that make this Feature executable, from the Work-Breakdown Loop. Prefer independent Stories; note dependency order only where necessary.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable outcomes that mean this Feature is delivered (the sum of its Stories).
+    validations:
+      required: true
+  - type: textarea
+    id: contract_impact
+    attributes:
+      label: Contract impact
+      description: Whether this Feature is expected to change the contract, and where.
+    validations:
+      required: true

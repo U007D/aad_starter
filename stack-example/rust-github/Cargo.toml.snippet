@@ -1,0 +1,38 @@
+# Workspace lint configuration — paste into your root Cargo.toml.
+#
+# These are the compiler/clippy-level floor under the engineering standards
+# (../../docs/engineering-standards.md). They make the standards enforceable
+# rather than aspirational: violations fail the build, not just review.
+
+[workspace.lints.rust]
+# Memory safety: forbid the unsafe keyword entirely by default. If a crate
+# genuinely needs unsafe, weaken to "deny" in THAT crate only, with a documented
+# justification, human review of invariants, and `cargo miri` verification.
+unsafe_code = "forbid"
+# Document every public item.
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+# Prefer #[expect(..., reason="...")] over #[allow(...)], so a suppression warns
+# once the underlying issue is fixed.
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+
+# Panic-free production code.
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"        # use fallible accessors (.get) instead of [i]
+panic = "deny"
+
+# Arithmetic overflow behavior must be explicit (checked_/saturating_/wrapping_).
+arithmetic_side_effects = "deny"
+
+# Functional-over-imperative and clarity nudges from the standards.
+# (Add/remove to taste; these are a sensible starting set.)
+todo = "deny"                    # supports the contract's "no deferral" rule
+unimplemented = "deny"
+dbg_macro = "deny"
+
+# Tests are exempt from some of the above (e.g. unwrap in tests is fine); scope
+# these denies to non-test code via #[cfg_attr(test, allow(...))] where needed,
+# or rely on the fact that test code does not ship in production binaries.

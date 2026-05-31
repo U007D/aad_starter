@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Process model
+    url: ../../docs/workflow_strategic_plan.md
+    about: The three-phase AAD-driven SDLC every issue flows through. Read this before filing.
+  - name: Agent operating contract
+    url: ../../AGENTS.md
+    about: How work is executed against the model.

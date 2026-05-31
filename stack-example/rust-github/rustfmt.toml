@@ -1,0 +1,15 @@
+# Canonical formatting. Run with the nightly toolchain for import grouping:
+#   cargo +nightly fmt --all
+edition = "2024"
+
+# Merge imports into a single use per module.
+imports_granularity = "Crate"
+
+# Group imports: std/core first, then external crates, then local.
+group_imports = "StdExternalCrate"
+
+# Field init shorthand: `Foo { x }` instead of `Foo { x: x }`.
+use_field_init_shorthand = true
+
+# Use `..` in patterns instead of explicit `field: _`.
+condense_wildcard_suffixes = true
