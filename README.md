@@ -46,7 +46,7 @@ first — it is the spine everything else hangs from.
 | `AGENTS.md` | The operating contract an AI agent (or engineer) follows to execute the model. |
 | `.agents/skills/` | Reusable playbooks: writing code to the standards, the post-implementation self-audit, and the automated-reviewer loop. |
 | `spec/` | A skeleton for *your* contract: requirements, a routing manifest, foundation docs, and a per-unit template. |
-| `.github/` | Issue templates (Epic/Story), the merge-request template, and an example CI workflow. |
+| `.github/` | Issue templates (Epic/Story), the merge-request template, and an example CI workflow. Templates apply `Story` and `Feature` labels — see [`START-HERE.md`](START-HERE.md) §A1 for the `gh label create` commands. |
 | `stack-example/rust-github/` | A concrete, turnkey instantiation of the model for a Rust + GitHub project — copy and adapt. |
 | `agent-harness/` | Per-harness config + instructions (Claude Code, Codex CLI, T3 Code, opencode, …) so the agent harness and automated reviewer honor the contract. |
 | `START-HERE.md` | The ordered checklist a newcomer follows to stand a project up. |

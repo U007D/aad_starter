@@ -2,48 +2,34 @@ name: Story
 description: An agent-ready unit of deliverable work under a Feature.
 title: "story: "
 labels:
-  - story
+  - Story
 body:
   - type: textarea
-    id: goal
+    id: goals
     attributes:
-      label: Goal
-      description: The single coherent objective for this Story.
+      label: Goals
+      description: |
+        Numbered outcomes (G1, G2, …) describing the end state after this Story lands — not implementation steps. When a Goal contains a list of items, break it into subgoals (G1.1, G1.2, …) each on its own line, so Acceptance criteria can refer to them precisely.
+      placeholder: |
+        - **G1** — outcome
+          - **G1.1** — sub-outcome
+          - **G1.2** — sub-outcome
+        - **G2** — outcome
     validations:
       required: true
   - type: textarea
-    id: out_of_scope
+    id: contracts
     attributes:
-      label: Out of scope
-      description: What this Story must not change. Anything discovered out of scope becomes a new tracked item, never silent scope creep.
-    validations:
-      required: true
-  - type: textarea
-    id: contract_refs
-    attributes:
-      label: Contract refs
-      description: Cite exact contract sections (e.g. spec/units/foo.md §1.2) and the requirement ids this Story delivers.
+      label: Contracts
+      description: |
+        The spec slice this Story delivers, authors, or updates. Never "N/A" — a Story without a spec has no definition of correctness (see AGENTS.md "Every Story has a contract"). List requirement ids (e.g., FR-009), contract sections (e.g., spec/units/<unit>.md §X.Y), foundation docs, and manifest entries that change. If no spec exists yet, this Story authors the foundational contract.
     validations:
       required: true
   - type: textarea
     id: depends_on
     attributes:
       label: Depends on
-      description: Prerequisite Stories, or "none". The dependency graph is the source of truth for blocker order; this field mirrors it for readability.
-    validations:
-      required: true
-  - type: dropdown
-    id: layer
-    attributes:
-      label: Layer
-      description: Which layer of the architecture this work sits in.
-      options:
-        - Requirements
-        - Contract
-        - Foundation
-        - Unit
-        - Adapter
-        - Tooling
+      description: Prerequisite Story issue numbers (e.g., "#4, #5"), or "none".
     validations:
       required: true
   - type: dropdown
@@ -61,44 +47,36 @@ body:
     validations:
       required: true
   - type: textarea
-    id: tests_first
+    id: tests
     attributes:
-      label: Tests to add first (TDD)
-      description: Name the exact tests/suites this Story adds or extends BEFORE implementation. They must not overlap a sibling Story's test surface (no duplicative coverage). Include integration/system tests for each requirement id delivered, and any property/mutation/fuzz/chaos/performance tests the work warrants.
+      label: Tests
+      description: |
+        Concrete test function names (e.g., `<file>.rs::<test_fn>`) with brief descriptions of what each asserts. Tests are named BEFORE implementation (TDD red). Every Task should map to ≥1 Test. They must not overlap a sibling Story's test surface (no duplicative coverage).
     validations:
       required: true
   - type: textarea
     id: tasks
     attributes:
-      label: Tasks (Subtasks)
-      description: The concrete steps. Every Task carries an acceptance criterion, so completing all Tasks satisfies all of the Story's acceptance criteria.
+      label: Tasks
+      description: |
+        Concrete steps as checkboxes. Each carries a bolded artifact name, a Goal/subgoal reference, one short sentence (action verb conveys new-vs-modify — "write", "replace stub", "add", "extend"), and a `**Tests:**` sub-line listing the test functions that drive it. Implementation detail belongs in the code, not the Task description.
       placeholder: |
-        - [ ] Task — AC: <observable outcome>
-        - [ ] Task — AC: <observable outcome>
+        - [ ] **`<artifact path>`** (G1.1) — short description of the action.
+          - **Tests:** `<file>.rs::<test_fn>`, `<other_test>`
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: Observable outcomes. Each must be covered by the Tasks above.
+      description: |
+        Observable outcomes as checkbox items. The Goal/subgoal reference goes at the END of each line, in parens: `... succeeds. (G1.1)`. Use `(G1, partial)` when the AC only partially delivers a Goal; use `(cross-cutting)` for quality-bar items (lints, fmt, panic-free, etc.).
+      placeholder: |
+        - [ ] <observable outcome>. (G1.1)
+        - [ ] <observable outcome>. (G2, partial)
+        - [ ] `cargo clippy …` succeeds. (cross-cutting)
     validations:
       required: true
-  - type: textarea
-    id: contract_impact
-    attributes:
-      label: Contract impact
-      description: Either "no change required" or the exact contract files/sections that must be updated in the same commit (Step 3.2 drift). State if shared behavior must be promoted to foundation.
-    validations:
-      required: true
-  - type: textarea
-    id: blocked_rule
-    attributes:
-      label: If blocked
-      description: How to record a blocker. If work stops on a blocker, move the Story back to the ready pool and name the dependency or ambiguity.
-      placeholder: If blocked, return to Todo and name the dependency or contract ambiguity.
-    validations:
-      required: false
   - type: textarea
     id: eight_point_rationale
     attributes:

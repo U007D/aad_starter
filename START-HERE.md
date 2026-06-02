@@ -14,9 +14,31 @@ model everything below executes.
 ## Part A — One-time setup
 
 ### A1. Copy this starter into your repository
-Copy the contents of `aad_starter-claude/` into your project root. You now have
+Copy the contents of `aad_starter/` into your project root. You now have
 the neutral process (`docs/`, `AGENTS.md`, `.agents/skills/`, `spec/`,
 `.github/`) plus examples (`stack-example/`, `agent-harness/`).
+
+Then create the labels the issue templates apply (the `Story` and `Feature`
+labels are required; the Issue Type labels make filtering Stories by
+architectural layer possible — pick the ones that match your project shape):
+
+```bash
+# Required (issue templates reference these by name):
+gh label create Story   --color a2eeef --description "Agent-ready unit of deliverable work"
+gh label create Feature --color 0075ca --description "Coherent slice of requirements; parent of Stories"
+
+# Optional — Issue Type labels (one per Story; filter the tracker by type):
+gh label create Tooling      --color fbca04 --description "Issue Type: build/dev tooling"
+gh label create Core         --color 5319e7 --description "Issue Type: cross-cutting / shared code"
+gh label create Unit         --color f9d0c4 --description "Issue Type: a specific component"
+gh label create Adapter      --color c5def5 --description "Issue Type: board-/ISA-specific code"
+gh label create Requirements --color 006b75 --description "Issue Type: spec/requirements/ work"
+gh label create Contract     --color b60205 --description "Issue Type: spec/units/ or spec/foundation/ work"
+```
+
+See [`AGENTS.md`](AGENTS.md) "Issue tracker conventions" for the full Story /
+Feature body shape (numbered Goals/subgoals, `Contracts` field that's never
+"N/A", Tests-per-Task correlation, etc.).
 
 ### A2. Choose and wire your stack
 Your stack is your language + tooling. The process is stack-neutral; the commands

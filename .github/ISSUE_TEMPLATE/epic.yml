@@ -2,47 +2,47 @@ name: Feature (Epic)
 description: A coherent slice of the requirements delivering user-visible value.
 title: "feature: "
 labels:
-  - feature
+  - Feature
 body:
   - type: textarea
-    id: goal
+    id: goals
     attributes:
-      label: Goal
-      description: The user-visible outcome this Feature delivers, and the requirements it advances.
+      label: Goals
+      description: |
+        Numbered outcomes (G1, G2, …) describing the end state after this Feature lands. When a Goal contains a list of items, break it into subgoals (G1.1, G1.2, …) each on its own line, so Acceptance criteria can refer to them precisely.
+      placeholder: |
+        - **G1** — outcome
+          - **G1.1** — sub-outcome
+        - **G2** — outcome
     validations:
       required: true
   - type: textarea
-    id: out_of_scope
+    id: contracts
     attributes:
-      label: Out of scope
-      description: What this Feature is not responsible for.
+      label: Contracts
+      description: |
+        The spec slice this Feature delivers, authors, or updates across its child Stories. Never "N/A" — a Feature without a spec has no definition of correctness (see AGENTS.md "Every Story has a contract"). List requirement ids, contract sections, foundation docs, and manifest entries that change.
     validations:
       required: true
   - type: textarea
-    id: contract_refs
+    id: plan
     attributes:
-      label: Contract refs
-      description: Cite the contract sections and requirement ids this Feature covers.
-    validations:
-      required: true
-  - type: textarea
-    id: decomposition
-    attributes:
-      label: Decomposition plan
-      description: The child Stories that make this Feature executable, from the Work-Breakdown Loop. Prefer independent Stories; note dependency order only where necessary.
+      label: Plan
+      description: |
+        Bare numbered list of child Story references — no prose. Format: `Implement #N — story: <title>`. The list defines the dependency-aware execution order; details live in each child Story.
+      placeholder: |
+        1. Implement #<N> — `story: ...`
+        2. Implement #<M> — `story: ...`
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: Observable outcomes that mean this Feature is delivered (the sum of its Stories).
-    validations:
-      required: true
-  - type: textarea
-    id: contract_impact
-    attributes:
-      label: Contract impact
-      description: Whether this Feature is expected to change the contract, and where.
+      description: |
+        Observable outcomes as checkbox items — the sum of child Stories' AC at the Feature level. The Goal/subgoal reference goes at the END of each line: `... succeeds. (G1.1)`. Use `(G1, partial)` for partial delivery; `(cross-cutting)` for quality-bar items.
+      placeholder: |
+        - [ ] <observable outcome>. (G1.1)
+        - [ ] <observable outcome>. (G2, partial)
     validations:
       required: true

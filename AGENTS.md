@@ -109,6 +109,7 @@ planning failure — escalate rather than audit against nothing.
 
 ## Default delivery rules
 
+- **Every Story has a contract.** Any Story that involves work names a specification in its `Contracts` field — the requirement ids it delivers, the contract sections it authors or updates, foundation docs that define what "correct" and "done" mean for the work. "N/A" for `Contracts` is never acceptable; a Story without a spec has no definition of correctness and cannot be verified. If no spec exists yet (the work precedes any unit-level contract), author the foundational contract for it in the same Story.
 - **TDD always:** tests first, implementation second, verification last.
 - **Match the contract exactly.** Before presenting code, diff every public
   item against the contract's examples; every name, parameter, and semantic
@@ -160,6 +161,49 @@ Closes #<issue>
   scope/footer (e.g. `fix(parser): reject empty input (review thread #12)`).
 - A breaking change is flagged so release automation can derive the version
   bump.
+
+## Issue tracker conventions
+
+Filed Features and Stories follow a fixed shape. Use any already-filed
+issues in your project as canonical examples once you have some. Key rules:
+
+- **Labels.** Every issue carries `Story` or `Feature` (kind). Every Story
+  also carries one Issue Type label — choose from a small fixed set per
+  project (e.g., `Tooling`, `Core` for cross-cutting/shared code, `Unit`
+  for a specific component, `Adapter` for board-/ISA-specific code,
+  `Requirements` for `spec/requirements/` work, `Contract` for
+  `spec/units/` or `spec/foundation/` work). Filter by these in the tracker.
+- **Title.** `feature:` / `story:` prefix; short and punchy.
+- **Body sections (in order).** `## Goals` (numbered `G1`, `G2`…; subgoals
+  `G1.1`, `G1.2` each on their own line when a Goal contains a list) →
+  `## Contracts` (never "N/A") → `## Depends on` / `## Complexity (Fibonacci)`
+  / `## Tests` / `## Tasks` (Stories only) → `## Plan` (Features only —
+  bare numbered list `Implement #N — story: title`, no prose) →
+  `## Acceptance criteria` (checkboxes with the Goal/subgoal reference in
+  parens *at the end*: `... succeeds. (G1.1)`; `(G1, partial)` for partial
+  delivery; `(cross-cutting)` for quality-bar items).
+- **Tasks** are checkboxes; each carries a bolded artifact name, a `(Gx.y)`
+  reference, one short sentence describing the action (action verb conveys
+  new-vs-modify — "write", "replace stub", "add", "extend"), and a
+  `**Tests:**` sub-line listing the test functions that drive it.
+  Implementation detail belongs in the code, not the Story body.
+- **Tests** are concrete function names (e.g., `<file>.rs::<test_fn>`) with
+  brief descriptions of what each asserts. Every Task should map to ≥1 Test
+  (TDD discipline).
+- **Terminology for embedded/cross-target projects.** Prefer `local target`
+  (the developer's machine) over "host", and `remote target` (the target
+  hardware) over "on-target" — clearer for newcomers.
+- **Code-level conventions** are stack-dependent: follow your stack
+  profile's conventions (e.g., for Rust embedded: per-crate `[lints.*]`
+  blocks in each crate's `Cargo.toml` rather than `[workspace.lints]`
+  inheritance, so each crate tunes its own lint set; snake_case binary
+  names when subcommand discovery scans for them).
+- **Linking.** Wrap `[text](path)` only when the target file exists on the
+  default branch today. Files created by an unfiled or in-progress Story
+  stay as plain code (e.g., `` `Cargo.toml` ``). External URLs always work
+  — keep them linked. Requirement-id anchor links (e.g., `#fr-009`) are
+  unreliable (anchors derive from heading text including the title); use
+  plain code (`` `FR-NNN` ``) instead.
 
 ## Working with the contract
 
